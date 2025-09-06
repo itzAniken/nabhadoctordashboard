@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - Nabha HealthCare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Roboto", "sans-serif"],
+                }
+            },
+        }
+    };
+    </script>
+    <style>
+        :root {
+            --radius: 8px;
+            --background: hsl(210 40% 98%);
+            --foreground: hsl(222.2 84% 4.9%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222.2 84% 4.9%);
+            --primary: hsl(210 98% 38%);
+            --primary-foreground: hsl(210 40% 98%);
+            --secondary: hsl(123 38% 42%);
+            --secondary-foreground: hsl(0 0% 100%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215.4 16.3% 46.9%);
+            --accent: hsl(36 100% 49%);
+            --accent-foreground: hsl(0 0% 100%);
+            --destructive: hsl(0 84.2% 60.2%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(214.3 31.8% 91.4%);
+            --input: hsl(214.3 31.8% 91.4%);
+            --ring: hsl(210 98% 38%);
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--background);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--muted-foreground);
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground">
+
+    <div class="flex h-screen">
+        <aside class="w-64 bg-card border-r border-border flex flex-col">
+            <div class="flex items-center space-x-3 h-16 border-b border-border px-6">
+                <div class="bg-primary text-primary-foreground p-2 rounded-lg">
+                    <i class="fas fa-heartbeat text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-semibold text-foreground">Nabha Health</h1>
+                    <p class="text-xs text-muted-foreground">Doctor Portal</p>
+                </div>
+            </div>
+            <nav class="flex-1 px-4 py-4 space-y-2">
+                <a href="#" class="flex items-center px-4 py-2 text-sm font-medium bg-muted text-primary rounded-lg">
+                    <i class="fas fa-tachometer-alt w-6 text-center mr-2"></i> Dashboard
+                </a>
+                <a href="#" class="flex items-center px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-primary rounded-lg">
+                    <i class="fas fa-calendar-alt w-6 text-center mr-2"></i> Appointments
+                </a>
+                <a href="#" class="flex items-center px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-primary rounded-lg">
+                    <i class="fas fa-users w-6 text-center mr-2"></i> Patients
+                </a>
+                <a href="#" class="flex items-center px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-primary rounded-lg">
+                    <i class="fas fa-comment-medical w-6 text-center mr-2"></i> Messages
+                </a>
+                <a href="#" class="flex items-center px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-primary rounded-lg">
+                    <i class="fas fa-file-invoice w-6 text-center mr-2"></i> Billings
+                </a>
+            </nav>
+            <div class="mt-auto p-4 border-t border-border">
+                 <a href="#" class="flex items-center px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-primary rounded-lg">
+                    <i class="fas fa-cog w-6 text-center mr-2"></i> Settings
+                </a>
+                <a href="#" class="flex items-center px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-primary rounded-lg">
+                    <i class="fas fa-sign-out-alt w-6 text-center mr-2"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-card shadow-sm border-b border-border">
+                <div class="flex justify-end items-center h-16 px-6">
+                    <div class="flex items-center space-x-6">
+                        <button class="text-muted-foreground hover:text-primary">
+                            <i class="fas fa-bell"></i>
+                        </button>
+                        <div class="flex items-center space-x-3">
+                            <img class="w-10 h-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=2070&auto=format&fit=crop" alt="Dr. Preet Kaur">
+                            <div>
+                                <p class="text-sm font-medium">Dr. Anushree Bose</p>
+                                <p class="text-xs text-muted-foreground">Physician</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                
+                <div class="fade-in">
+                    <h1 class="text-2xl font-semibold">Welcome back, Dr. Anushree!</h1>
+                    <p class="text-muted-foreground">Here's a summary of your activities today.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-card rounded-lg p-5 border border-border fade-in" style="animation-delay: 100ms;">
+                        <div class="flex items-center">
+                            <div class="bg-primary/10 text-primary p-3 rounded-lg">
+                                <i class="fas fa-calendar-check fa-lg"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-3xl font-bold">12</p>
+                                <p class="text-sm text-muted-foreground">Upcoming Appointments</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-card rounded-lg p-5 border border-border fade-in" style="animation-delay: 200ms;">
+                        <div class="flex items-center">
+                            <div class="bg-secondary/10 text-secondary p-3 rounded-lg">
+                                <i class="fas fa-users fa-lg"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-3xl font-bold">256</p>
+                                <p class="text-sm text-muted-foreground">Total Patients</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-card rounded-lg p-5 border border-border fade-in" style="animation-delay: 300ms;">
+                        <div class="flex items-center">
+                            <div class="bg-accent/10 text-accent p-3 rounded-lg">
+                                <i class="fas fa-file-alt fa-lg"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-3xl font-bold">4</p>
+                                <p class="text-sm text-muted-foreground">Pending Reports</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="bg-card rounded-lg p-5 border border-border fade-in" style="animation-delay: 400ms;">
+                        <div class="flex items-center">
+                            <div class="bg-destructive/10 text-destructive p-3 rounded-lg">
+                                <i class="fas fa-exclamation-triangle fa-lg"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-3xl font-bold">1</p>
+                                <p class="text-sm text-muted-foreground">Emergency Alert</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-card rounded-lg p-6 border border-border fade-in" style="animation-delay: 500ms;">
+                     <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold">Today's Appointments</h3>
+                        <a href="#" class="text-sm font-medium text-primary hover:underline">View All</a>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 rounded-lg bg-muted/50">
+                            <div class="flex items-center space-x-4">
+                                <p class="font-medium text-primary">09:30 AM</p>
+                                <div class="w-px h-8 bg-border"></div>
+                                <div>
+                                    <p class="font-semibold text-sm">Deepak kumar</p>
+                                    <p class="text-xs text-muted-foreground">Follow-up Consultation</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <button class="text-muted-foreground hover:text-primary"><i class="fas fa-eye"></i></button>
+                                <button class="bg-secondary text-secondary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90" data-event="click:startConsultation">
+                                    <i class="fas fa-video mr-2"></i>Start Call
+                                </button>
+                            </div>
+                        </div>
+                         <div class="flex items-center justify-between p-4 rounded-lg bg-muted/50">
+                            <div class="flex items-center space-x-4">
+                                <p class="font-medium text-primary">10:00 AM</p>
+                                <div class="w-px h-8 bg-border"></div>
+                                <div>
+                                    <p class="font-semibold text-sm">Janhvi</p>
+                                    <p class="text-xs text-muted-foreground">New Patient Visit</p>
+                                </div>
+                            </div>
+                             <div class="flex items-center space-x-3">
+                                <button class="text-muted-foreground hover:text-primary"><i class="fas fa-eye"></i></button>
+                                <button class="bg-secondary text-secondary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90" data-event="click:startConsultation">
+                                    <i class="fas fa-video mr-2"></i>Start Call
+                                </button>
+                            </div>
+                        </div>
+                         <div class="flex items-center justify-between p-4 rounded-lg bg-muted/30 opacity-70">
+                            <div class="flex items-center space-x-4">
+                                <p class="font-medium text-muted-foreground line-through">09:00 AM</p>
+                                <div class="w-px h-8 bg-border"></div>
+                                <div>
+                                    <p class="font-semibold text-sm text-muted-foreground line-through">Aditya Raj</p>
+                                    <p class="text-xs text-muted-foreground">Routine Checkup</p>
+                                </div>
+                            </div>
+                             <div class="flex items-center space-x-3">
+                                <span class="text-xs bg-secondary/20 text-secondary px-2 py-1 rounded-full font-medium">Completed</span>
+                                <button class="bg-muted text-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-border">
+                                    View Notes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="video-call-modal" class="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-card rounded-lg shadow-lg w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden border border-border">
+                <div class="flex justify-between items-center p-4 border-b border-border">
+                    <div>
+                        <h3 class="text-lg font-semibold">Consultation with Deepak kumar</h3>
+                        <p class="text-sm text-muted-foreground">Patient ID: 12345</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                         <span class="text-sm font-medium text-destructive animate-pulse">05:45</span>
+                         <button class="text-muted-foreground hover:text-foreground" data-event="click:closeVideoCall">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex-1 grid grid-cols-12 gap-4 p-4 overflow-hidden">
+                    <div class="col-span-8 flex flex-col">
+                        <div class="flex-1 bg-muted rounded-lg relative flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1624223459392-94a1870a69b7?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover rounded-lg" alt="Patient Video"/>
+                            <p class="absolute bottom-4 left-4 bg-black/50 text-white text-sm px-2 py-1 rounded">Deepak kumar</p>
+
+                            <div class="absolute top-4 right-4 w-1/4 h-auto border-2 border-card rounded-lg shadow-lg overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover" alt="Doctor Video"/>
+                            </div>
+                        </div>
+                        <div class="flex justify-center items-center space-x-4 mt-4">
+                            <button class="bg-muted text-foreground w-12 h-12 rounded-full hover:bg-border"><i class="fas fa-microphone"></i></button>
+                            <button class="bg-muted text-foreground w-12 h-12 rounded-full hover:bg-border"><i class="fas fa-video"></i></button>
+                            <button class="bg-destructive text-destructive-foreground px-6 py-3 rounded-full" data-event="click:closeVideoCall"><i class="fas fa-phone-slash mr-2"></i>End Call</button>
+                            <button class="bg-muted text-foreground w-12 h-12 rounded-full hover:bg-border"><i class="fas fa-desktop"></i></button>
+                            <button class="bg-muted text-foreground w-12 h-12 rounded-full hover:bg-border"><i class="fas fa-ellipsis-h"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-span-4 flex flex-col space-y-4 overflow-y-auto">
+                        <div class="bg-muted/50 rounded-lg p-4 border border-border">
+                            <h4 class="font-semibold mb-2">Patient Vitals</h4>
+                            <div class="grid grid-cols-2 gap-3 text-sm">
+                                <p><strong>BP:</strong> 122/81 mmHg</p>
+                                <p><strong>HR:</strong> 75 bpm</p>
+                                <p><strong>Temp:</strong> 98.9°F</p>
+                                <p><strong>SpO2:</strong> 97%</p>
+                            </div>
+                        </div>
+                        <div class="flex-1 bg-muted/50 rounded-lg p-4 border border-border flex flex-col">
+                             <h4 class="font-semibold mb-2">Consultation Notes</h4>
+                             <textarea class="w-full flex-1 p-2 border border-border rounded-lg bg-input text-foreground resize-none text-sm" placeholder="Start typing notes here..."></textarea>
+                             <button class="w-full mt-2 bg-primary text-primary-foreground py-2 rounded-md text-sm hover:opacity-90">Save Notes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+    (function() {
+        'use strict';
+        
+        // Handle video call modal
+        const videoCallButtons = document.querySelectorAll('[data-event="click:startConsultation"]');
+        const videoModal = document.getElementById('video-call-modal');
+        const closeModalButtons = document.querySelectorAll('[data-event="click:closeVideoCall"]');
+        
+        const openModal = () => {
+            if (videoModal) {
+                videoModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        };
+
+        const closeModal = () => {
+             if (videoModal) {
+                videoModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        };
+
+        videoCallButtons.forEach(button => button.addEventListener('click', openModal));
+        closeModalButtons.forEach(button => button.addEventListener('click', closeModal));
+        
+        // Close modal on backdrop click
+        if (videoModal) {
+            videoModal.addEventListener('click', function(e) {
+                if (e.target === videoModal) {
+                    closeModal();
+                }
+            });
+        }
+    })();
+    </script>
+</body>
+</html>
